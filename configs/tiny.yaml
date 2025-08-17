@@ -1,0 +1,17 @@
+# Tiny 10K configuration for testing tokenizer training
+# Half English, half Russian for multilingual testing
+
+total_samples: 100_000
+output_dir: "train-tiny-100k"
+temperature: 0.3
+vocab_size: 10_000             # Small vocabulary for testing
+batch_size: 5000
+
+datasets:
+  # English web data
+  - path: "fineweb/sample-10BT"
+    priority: 5 
+
+  # Russian web data  
+  - path: "fineweb-2/rus_Cyrl"
+    priority: 5

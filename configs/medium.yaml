@@ -1,0 +1,118 @@
+# Medium 10M configuration for multilingual tokenizer training
+# Human-language focused setup with essential programming languages
+
+total_samples: 10_000_000
+output_dir: "train-medium-10M"
+temperature: 0.6
+vocab_size: 128_000              # Standard vocabulary size
+
+datasets:
+  # TIER 1: Most common world languages (highest data volumes)
+  - path: "fineweb/sample-10BT"
+    priority: 5
+
+  # Major world languages - top tier (massive datasets)
+  - path: "fineweb-2/rus_Cyrl"  # Russian (1.65TB)
+    priority: 5
+  - path: "fineweb-2/cmn_Hani"  # Chinese (1.34TB)
+    priority: 5
+  - path: "fineweb-2/deu_Latn"  # German (640GB)
+    priority: 5
+  - path: "fineweb-2/jpn_Jpan"  # Japanese (636GB)
+    priority: 5
+  - path: "fineweb-2/spa_Latn"  # Spanish (554GB)
+    priority: 5
+  - path: "fineweb-2/fra_Latn"  # French (476GB)
+    priority: 5
+
+  # Second tier - large datasets
+  - path: "fineweb-2/ita_Latn"  # Italian (305GB)
+    priority: 4
+  - path: "fineweb-2/por_Latn"  # Portuguese (246GB)
+    priority: 4
+  - path: "fineweb-2/pol_Latn"  # Polish (193GB)
+    priority: 4
+  - path: "fineweb-2/nld_Latn"  # Dutch (162GB)
+    priority: 4
+  - path: "fineweb-2/ind_Latn"  # Indonesian (134GB)
+    priority: 4
+  - path: "fineweb-2/tur_Latn"  # Turkish (116GB)
+    priority: 4
+  - path: "fineweb-2/ces_Latn"  # Czech (98GB)
+    priority: 4
+  - path: "fineweb-2/kor_Hang"  # Korean (94GB)
+    priority: 4
+  - path: "fineweb-2/arb_Arab"  # Arabic (94GB)
+    priority: 4
+
+  # Third tier - medium datasets
+  - path: "fineweb-2/hun_Latn"  # Hungarian (85GB)
+    priority: 3
+  - path: "fineweb-2/fas_Arab"  # Persian (85GB)
+    priority: 3
+  - path: "fineweb-2/ron_Latn"  # Romanian (81GB)
+    priority: 3
+  - path: "fineweb-2/vie_Latn"  # Vietnamese (78GB)
+    priority: 3
+  - path: "fineweb-2/ukr_Cyrl"  # Ukrainian (77GB)
+    priority: 3
+  - path: "fineweb-2/nob_Latn"  # Norwegian (74GB)
+    priority: 3
+  - path: "fineweb-2/tha_Thai"  # Thai (70GB)
+    priority: 3
+  - path: "fineweb-2/ell_Grek"  # Greek (68GB)
+    priority: 3
+  - path: "fineweb-2/swe_Latn"  # Swedish (63GB)
+    priority: 3
+  - path: "fineweb-2/dan_Latn"  # Danish (63GB)
+    priority: 3
+  - path: "fineweb-2/fin_Latn"  # Finnish (56GB)
+    priority: 3
+
+  # Fourth tier - smaller but important languages
+  - path: "fineweb-2/bul_Cyrl"  # Bulgarian (43GB)
+    priority: 2
+  - path: "fineweb-2/slk_Latn"  # Slovak (40GB)
+    priority: 2
+  - path: "fineweb-2/hrv_Latn"  # Croatian (32GB)
+    priority: 2
+  - path: "fineweb-2/hin_Deva"  # Hindi (30GB)
+    priority: 2
+  - path: "fineweb-2/lit_Latn"  # Lithuanian (24GB)
+    priority: 2
+  - path: "fineweb-2/bos_Latn"  # Bosnian (23GB)
+    priority: 2
+  - path: "fineweb-2/heb_Hebr"  # Hebrew (22GB)
+    priority: 2
+  - path: "fineweb-2/ben_Beng"  # Bengali (20GB)
+    priority: 2
+  - path: "fineweb-2/slv_Latn"  # Slovenian (18GB)
+    priority: 2
+  - path: "fineweb-2/ekk_Latn"  # Estonian (17GB)
+    priority: 2
+  - path: "fineweb-2/cat_Latn"  # Catalan (16GB)
+    priority: 2
+  - path: "fineweb-2/lvs_Latn"  # Latvian (14GB)
+    priority: 2
+
+  # Essential programming languages only (reduced from previous version)
+  - path: "starcoderdata/python"
+    priority: 3          # Lowered from 5
+  - path: "starcoderdata/javascript"
+    priority: 3          # Lowered from 4
+  - path: "starcoderdata/typescript"
+    priority: 2          # Lowered from 4
+  - path: "starcoderdata/java"
+    priority: 2          # Lowered from 4
+  - path: "starcoderdata/cpp"
+    priority: 2          # Lowered from 4
+  - path: "starcoderdata/c"
+    priority: 2          # Lowered from 4
+  
+  # Core web languages
+  - path: "starcoderdata/html"
+    priority: 2          # Lowered from 3
+  - path: "starcoderdata/css"
+    priority: 1          # Lowered from 2
+  - path: "starcoderdata/sql"
+    priority: 1          # Lowered from 2 

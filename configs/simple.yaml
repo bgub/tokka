@@ -1,0 +1,28 @@
+# Simple 64K configuration for multilingual tokenizer training
+# Basic setup with most essential languages and core programming languages
+
+total_samples: 1_000_000
+output_dir: "train-simple-1M"
+temperature: 0.3
+vocab_size: 64_000              # Medium vocabulary size
+
+datasets:
+  # TIER 1: Most essential languages (highest priority)
+  - path: "fineweb/sample-10BT"
+    priority: 5
+
+  # TIER 2: Core multilingual languages  
+  - path: "fineweb-2/cmn_Hani"  # Chinese (Mandarin)
+    priority: 4
+  - path: "fineweb-2/spa_Latn"  # Spanish
+    priority: 4
+  - path: "fineweb-2/fra_Latn"  # French
+    priority: 4
+
+  # TIER 3: Essential programming languages
+  - path: "starcoderdata/python"
+    priority: 4
+  - path: "starcoderdata/javascript" 
+    priority: 3
+  - path: "starcoderdata/java"
+    priority: 3

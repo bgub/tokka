@@ -1,0 +1,16 @@
+# MDS datasets
+mds_datasets/
+
+# Tokenizers
+tokenizers/
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
